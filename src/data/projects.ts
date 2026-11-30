@@ -58,6 +58,43 @@ const IMG = `${import.meta.env.BASE_URL}assets/projects/`;
 
 export const PROJECTS: Project[] = [
   {
+    slug: "forja", title: "Forja", coverTitle: "Forja", kind: "Desktop",
+    meta: "Tema escuro para Cinnamon · CSS", stack: "CSS · GTK3 · GTK4 · Cinnamon", status: "Código aberto",
+    bg: "#121110", fg: "#EDE9E0", accent: "#FF5B4F",
+    page: {
+      eyebrow: "Desktop · Tema · 2026",
+      lede: "Um tema escuro e quente para o Cinnamon e o GNOME: fundo carvão, texto creme e uma barra de título fina com bolinhas coloridas, feito a partir de um design no Figma.",
+      links: [{ label: "Ver no GitHub", href: GH + "forja-theme" }],
+      facts: [["Papel", "Design e desenvolvimento"], ["Linguagem", "CSS · Bash"], ["Plataforma", "Cinnamon · GNOME"], ["Licença", "MIT"]],
+      showcase: {
+        src: IMG + "forja/settings.png",
+        alt: "Janela de configurações no Forja: barra de título fina com bolinhas magenta, azul e vermelha à direita, barra lateral escura, um card de linhas com switches creme, um campo de texto e os botões Cancelar, Remover e Aplicar",
+        caption: "Barra de título de 29px, card de configurações em #333230 e o acento creme nos switches e no botão principal.",
+      },
+      highlights: [
+        ["Desktop inteiro", "Painel, menu principal, lista de janelas, notificações, OSDs, calendário, diálogos e Alt-Tab do Cinnamon seguem a mesma paleta."],
+        ["Moldura das janelas", "Título centralizado e minimizar, maximizar e fechar em bolinhas à direita. O ícone escuro aparece no hover e as bolinhas ficam cinza nas janelas sem foco."],
+        ["GTK3 e GTK4", "Os apps GTK3 e libadwaita recebem os mesmos cards, botões, campos e switches, sem anéis de borda, como no design."],
+        ["Painel opcional", "Um script monta o painel do design (inferior, 44px, “◆ Menu”, lista de janelas e relógio) e salva o layout anterior para desfazer depois."],
+        ["Fiel ao Figma", "Cores, raios e tamanhos foram medidos direto do arquivo do Figma, inclusive os estados de cada componente."],
+        ["Instala e desinstala", "Um clone em ~/.themes e o apply.sh aplicam tudo. O uninstall.sh devolve o painel, o GTK4 e as configurações do Cinnamon."],
+      ],
+      chapters: [
+        ["Do Figma para o desktop", "O design tinha uma tela de desktop completa e componentes com estados: titlebar, controles da janela, botões, switch, campo e item de menu. Medi as cores e os tamanhos nos próprios pixels do arquivo e levei cada um para o seletor certo do Cinnamon, do GTK3 e do GTK4.", [["Fundo", "#121110"], ["Card", "#333230"], ["Acento", "#EDE9E0"], ["Minimizar", "#E41D91"], ["Maximizar", "#0A72EF"], ["Fechar", "#FF5B4F"]]],
+        ["O que o Cinnamon 6 escondia", "Três coisas não apareciam na documentação. A moldura das janelas vem do CSS do GTK3, não do tema Metacity, e o Muffin guarda esse CSS em cache até o Cinnamon reiniciar. O menu principal trocou de classes para appmenu-*. E o St descarta uma lista de fontes entre aspas e volta para a fonte padrão."],
+      ],
+      code: {
+        title: "A barra de título fina",
+        file: "gtk-3.0/gtk.css",
+        body: "/* Muffin desenha a moldura das janelas com estas regras */\nheaderbar.default-decoration, .titlebar.default-decoration {\n  min-height: 22px;\n  padding: 3px 11px;\n}\n\n.titlebar button.titlebutton.close    { background-color: #ff5b4f; }\n.titlebar button.titlebutton.minimize { background-color: #e41d91; }\n.titlebar button.titlebutton.maximize { background-color: #0a72ef; }\n.titlebar.default-decoration button.titlebutton:backdrop {\n  background-color: #3a3937;\n}",
+      },
+      gallery: [
+        { src: IMG + "forja/cinnamon-settings.png", alt: "A janela Temas do próprio Cinnamon com a moldura do Forja: título centralizado e bolinhas à direita", caption: "Moldura real no Cinnamon" },
+        { src: IMG + "forja/notification.png", alt: "Notificação do Forja: superfície escura, borda fina e cantos de 12px, com o título rdock e o texto Build concluído em 4,2 s", caption: "Notificação" },
+      ],
+    },
+  },
+  {
     slug: "mach", title: "MACH", coverTitle: "MACH", kind: "Sistemas",
     meta: "Framework de APIs · Rust", stack: "Rust · Axum · SQLx · PostgreSQL", status: "Código aberto",
     bg: "#E4572E", fg: "#1F2328", accent: "#1F2328",

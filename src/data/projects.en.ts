@@ -26,6 +26,36 @@ interface ProjectText {
 }
 
 const EN: Record<string, ProjectText> = {
+  forja: {
+    meta: "Dark theme for Cinnamon · CSS", status: "Open source",
+    page: {
+      eyebrow: "Desktop · Theme · 2026",
+      lede: "A warm dark theme for Cinnamon and GNOME: charcoal backgrounds, cream text and a slim titlebar with colored dots, built from a Figma design.",
+      links: ["View on GitHub"],
+      facts: [["Role", "Design and development"], ["Language", "CSS · Bash"], ["Platform", "Cinnamon · GNOME"], ["License", "MIT"]],
+      showcase: {
+        alt: "A settings window in Forja: slim titlebar with magenta, blue and red dots on the right, a dark sidebar, a card of rows with cream switches, a text field and Cancel, Remove and Apply buttons",
+        caption: "A 29px titlebar, a #333230 settings card and the cream accent on the switches and the primary button.",
+      },
+      highlights: [
+        ["The whole desktop", "Cinnamon's panel, main menu, window list, notifications, OSDs, calendar, dialogs and Alt-Tab share the same palette."],
+        ["Window frames", "A centered title with minimize, maximize and close as dots on the right. The dark glyph shows on hover and the dots turn gray on inactive windows."],
+        ["GTK3 and GTK4", "GTK3 and libadwaita apps get the same cards, buttons, fields and switches, without border rings, as in the design."],
+        ["Optional panel", "A script builds the panel from the design (bottom, 44px, “◆ Menu”, window list and clock) and saves the previous layout so it can be undone."],
+        ["True to the Figma file", "Colors, radii and sizes were measured straight from the Figma file, including every component state."],
+        ["Install and uninstall", "A clone in ~/.themes and apply.sh set everything up. uninstall.sh puts back the panel, GTK4 and the Cinnamon settings."],
+      ],
+      chapters: [
+        ["From Figma to the desktop", "The design had a full desktop mockup and components with states: titlebar, window controls, buttons, switch, entry and menu item. I measured colors and sizes from the file's own pixels and mapped each one to the right Cinnamon, GTK3 and GTK4 selector.", ["Background", "Card", "Accent", "Minimize", "Maximize", "Close"]],
+        ["What Cinnamon 6 kept hidden", "Three things weren't in any documentation. Window frames come from the GTK3 stylesheet, not the Metacity theme, and Muffin caches that stylesheet until Cinnamon restarts. The main menu switched to appmenu-* classes. And St drops a quoted font list and falls back to the default font."],
+      ],
+      code: { title: "The slim titlebar", body: "/* Muffin draws window frames with these rules */\nheaderbar.default-decoration, .titlebar.default-decoration {\n  min-height: 22px;\n  padding: 3px 11px;\n}\n\n.titlebar button.titlebutton.close    { background-color: #ff5b4f; }\n.titlebar button.titlebutton.minimize { background-color: #e41d91; }\n.titlebar button.titlebutton.maximize { background-color: #0a72ef; }\n.titlebar.default-decoration button.titlebutton:backdrop {\n  background-color: #3a3937;\n}" },
+      gallery: [
+        { caption: "The real frame on Cinnamon", alt: "Cinnamon's own Themes window with the Forja frame: centered title and dots on the right" },
+        { caption: "Notification", alt: "A Forja notification: dark surface, hairline border and 12px corners, titled rdock with the text Build finished in 4.2 s" },
+      ],
+    },
+  },
   mach: {
     meta: "API framework · Rust", status: "Open source",
     page: {
