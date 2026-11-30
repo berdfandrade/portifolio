@@ -58,6 +58,47 @@ const IMG = `${import.meta.env.BASE_URL}assets/projects/`;
 
 export const PROJECTS: Project[] = [
   {
+    slug: "burrow", title: "Burrow", coverTitle: "Burrow", kind: "Desktop",
+    meta: "Navegador de arquivos · Rust + GTK4", stack: "Rust · GTK4 · GIO · libadwaita", status: "Código aberto",
+    bg: "#4F8FE6", fg: "#FFFFFF", accent: "#1D1F23",
+    page: {
+      eyebrow: "Desktop · Navegador de arquivos · 2026",
+      lede: "Um navegador de arquivos nativo para Linux, inspirado no Finder: leve, rápido e cheio de animações de mola, escrito em Rust com GTK4.",
+      links: [{ label: "Ver no GitHub", href: GH + "burrow" }],
+      facts: [["Papel", "Design e desenvolvimento"], ["Linguagem", "Rust"], ["Plataforma", "Linux · GTK 4.14+"], ["Licença", "MIT"]],
+      showcase: {
+        src: IMG + "burrow/icons-light.png",
+        alt: "Janela do Burrow no tema claro: barra lateral com Favoritos, Locais e Etiquetas, grade de pastas azuis e arquivos com selos coloridos (PDF, MD, ODS, TGZ, SH), a pasta Documentos selecionada e uma miniatura de imagem",
+        caption: "Grade de ícones: rótulo em pílula na seleção, etiquetas como bolinhas e miniaturas freedesktop só para os itens visíveis.",
+      },
+      highlights: [
+        ["Quatro visualizações", "Ícones com laço e zoom (Ctrl+scroll), lista zebrada e ordenável, colunas encadeadas com painel de informações e prévia rápida de texto, markdown e imagens."],
+        ["14 animações de mola", "Pastas que respiram, entrada em cascata, transição FLIP entre visualizações, arquivo voando até a lixeira que mastiga, papel picado, confete e letras de placa de aeroporto."],
+        ["Operações de verdade", "Copiar e mover com progresso, lixeira e desfazer, arrastar e soltar entre pastas e com outros apps, pastas com mola e monitor que aplica as mudanças no modelo."],
+        ["Temas", "Seis temas embutidos e temas do usuário em arquivos .theme, recarregados ao salvar. As cores são validadas antes de chegar ao CSS."],
+        ["Etiquetas e busca", "Etiquetas no atributo user.xdg.tags, filtro instantâneo na pasta e busca recursiva em segundo plano."],
+        ["Leve", "Binário de 1 MB, 10.000 arquivos listados em 0,4 s e os primeiros itens na tela em menos de 30 ms."],
+      ],
+      chapters: [
+        ["De 8,8 segundos para 0,4", "A primeira medição com 10.000 arquivos levou 8,8 s. A ordenação não era o problema: rodando o app dentro do gdb com SIGINT periódico, a pilha mostrou set_tooltip_text no bind de cada célula fazendo uma ida e volta síncrona ao servidor X. Com dicas sob demanda, sorters nativos do GTK e inserções agrupadas a cada 100 ms, a listagem caiu para 0,4 s."],
+        ["Sem o visual Adwaita", "A libadwaita entra só pelas molas. Tirar o adw::init() economizou 280 ms de partida, e o Burrow passou a gerar o próprio CSS a partir dos tokens do tema, inclusive para menus, dicas e diálogos, porque temas GTK com variáveis CSS os deixavam transparentes no GTK 4.14.", [["Janela", "#FFFFFF"], ["Barra lateral", "#F1F2F5"], ["Destaque", "#2F6FDE"], ["Pasta", "#4F8FE6"], ["Tampa", "#79AEF2"], ["Escuro", "#1F2127"]]],
+      ],
+      code: {
+        title: "Dica sob demanda",
+        file: "src/widgets/file_tile.rs",
+        body: "// set_tooltip_text no bind consultava o ponteiro no servidor X\n// a cada item reciclado. Agora o texto só é montado ao passar o mouse.\nobj.set_has_tooltip(true);\nobj.connect_query_tooltip(|t, _, _, _, tip| match t.item() {\n    Some(item) if t.mode() == Mode::Grid => {\n        tip.set_text(Some(&item.name()));\n        true\n    }\n    _ => false,\n});",
+      },
+      gallery: [
+        { src: IMG + "burrow/columns-dark.png", alt: "Visualização em colunas no tema escuro: Demo, Projetos e rdock encadeadas, Cargo.toml selecionado e o painel de informações com tipo, datas, permissões em monoespaçada, dono e a etiqueta Trabalho", caption: "Colunas + painel de informações" },
+        { src: IMG + "burrow/preview-light.png", alt: "Prévia rápida de notas.md sobre a janela escurecida: título Próximos passos, listas e um bloco de código, com o botão Abrir com Editor de texto", caption: "Prévia rápida de markdown" },
+        { src: IMG + "burrow/context-menu.png", alt: "Menu de contexto compacto no tema escuro com Abrir, Prévia rápida, Renomear, Copiar, Recortar, Colar, Etiqueta, Mover para a lixeira e Abrir terminal aqui", caption: "Menu de contexto" },
+        { src: IMG + "burrow/theme-meia-noite.png", alt: "Lista zebrada no tema Meia-noite, azul-arroxeado, com colunas Nome, Modificado, Tamanho e Tipo", caption: "Tema Meia-noite" },
+        { src: IMG + "burrow/theme-floresta.png", alt: "Grade de ícones no tema Floresta, verde-escuro, com pastas verdes e o arquivo orcamento.ods selecionado", caption: "Tema Floresta" },
+        { src: IMG + "burrow/theme-areia.png", alt: "Grade de ícones no tema Areia, claro e quente, com pastas laranja", caption: "Tema Areia" },
+      ],
+    },
+  },
+  {
     slug: "forja", title: "Forja", coverTitle: "Forja", kind: "Desktop",
     meta: "Tema escuro para Cinnamon · CSS", stack: "CSS · GTK3 · GTK4 · Cinnamon", status: "Código aberto",
     bg: "#121110", fg: "#EDE9E0", accent: "#FF5B4F",

@@ -26,6 +26,40 @@ interface ProjectText {
 }
 
 const EN: Record<string, ProjectText> = {
+  burrow: {
+    meta: "File manager · Rust + GTK4", status: "Open source",
+    page: {
+      eyebrow: "Desktop · File manager · 2026",
+      lede: "A native file manager for Linux, inspired by the Finder: light, fast and full of spring animations, written in Rust with GTK4.",
+      links: ["View on GitHub"],
+      facts: [["Role", "Design and development"], ["Language", "Rust"], ["Platform", "Linux · GTK 4.14+"], ["License", "MIT"]],
+      showcase: {
+        alt: "Burrow in the light theme: a sidebar with Favorites, Places and Tags, a grid of blue folders and files with colored badges (PDF, MD, ODS, TGZ, SH), the Documentos folder selected and an image thumbnail",
+        caption: "The icon grid: a pill label on selection, tags as dots and freedesktop thumbnails only for visible items.",
+      },
+      highlights: [
+        ["Four views", "Icons with lasso and zoom (Ctrl+scroll), a zebra list with sortable columns, Finder-style columns with an info panel, and Quick Look for text, Markdown and images."],
+        ["14 spring animations", "Folders that breathe, a staggered entrance, a FLIP transition between views, files flying into a trash that chomps, shredded paper, confetti and airport-board letters."],
+        ["Real file operations", "Copy and move with progress, trash and undo, drag and drop between folders and with other apps, spring-loaded folders and a monitor that applies changes to the model."],
+        ["Themes", "Six built-in themes plus your own .theme files, reloaded on save. Colors are validated before they reach the CSS."],
+        ["Tags and search", "Tags in the user.xdg.tags attribute, instant filtering in the folder and a recursive search in the background."],
+        ["Lightweight", "A 1 MB binary, 10,000 files listed in 0.4 s and the first items on screen in under 30 ms."],
+      ],
+      chapters: [
+        ["From 8.8 seconds to 0.4", "The first 10,000-file measurement took 8.8 s. Sorting wasn't the problem: running the app under gdb with periodic SIGINTs, the stacks showed set_tooltip_text in every cell bind doing a synchronous round-trip to the X server. With lazy tooltips, native GTK sorters and inserts coalesced every 100 ms, the listing dropped to 0.4 s."],
+        ["No Adwaita look", "libadwaita is only there for the springs. Dropping adw::init() saved 280 ms at startup, and Burrow now generates its own CSS from the theme tokens, menus, tooltips and dialogs included, because GTK themes built on CSS variables left them transparent in GTK 4.14.", ["Window", "Sidebar", "Accent", "Folder", "Lid", "Dark"]],
+      ],
+      code: { title: "Lazy tooltips", body: "// set_tooltip_text in bind queried the pointer on the X server\n// for every recycled item. Now the text is built only on hover.\nobj.set_has_tooltip(true);\nobj.connect_query_tooltip(|t, _, _, _, tip| match t.item() {\n    Some(item) if t.mode() == Mode::Grid => {\n        tip.set_text(Some(&item.name()));\n        true\n    }\n    _ => false,\n});" },
+      gallery: [
+        { caption: "Columns + info panel", alt: "The columns view in the dark theme: Demo, Projetos and rdock chained, Cargo.toml selected and the info panel with kind, dates, monospace permissions, owner and the Trabalho tag" },
+        { caption: "Markdown Quick Look", alt: "Quick Look of notas.md over the dimmed window: the heading Próximos passos, lists and a code block, with an Open with Text Editor button" },
+        { caption: "Context menu", alt: "A compact dark context menu with Open, Quick Look, Rename, Copy, Cut, Paste, Tag, Move to Trash and Open Terminal Here" },
+        { caption: "Meia-noite theme", alt: "A zebra list in the purple-blue Meia-noite theme, with Name, Modified, Size and Kind columns" },
+        { caption: "Floresta theme", alt: "The icon grid in the dark green Floresta theme, with green folders and orcamento.ods selected" },
+        { caption: "Areia theme", alt: "The icon grid in the warm light Areia theme, with orange folders" },
+      ],
+    },
+  },
   forja: {
     meta: "Dark theme for Cinnamon · CSS", status: "Open source",
     page: {
