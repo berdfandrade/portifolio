@@ -17,7 +17,7 @@ The site is bilingual: Brazilian Portuguese at `/` and English at `/en`. A PT/EN
 | `/livros` | **Books**: a 3D bookshelf with the books on my shelf. Drag to rotate it and tap a book to take it off the shelf and see its cover and details |
 | `/contato` | **Contact**: a Messages-style chat that opens WhatsApp or email with your message ready, plus cards for WhatsApp, email and Instagram with one-tap copy |
 
-Projects with a page today: Burrow, Forja, Verdant, PixelForge, Ironclad, printa, Owlio, Aplicador de Vagas, Event Hub and mac. Texts and images come from the READMEs of the repositories on [GitHub](https://github.com/berdfandrade).
+Projects with a page today: Unbox, Burrow, Forja, Verdant, PixelForge, Ironclad, printa, Owlio, Aplicador de Vagas, Event Hub and mac. Texts and images come from the READMEs of the repositories on [GitHub](https://github.com/berdfandrade).
 
 Each page has an English address too: `/en`, `/en/project/:slug`, `/en/about`, `/en/skill-tree`, `/en/books` and `/en/contact`.
 

@@ -17,7 +17,7 @@ O site é bilíngue: português em `/` e inglês em `/en`. Um botão PT/EN no ca
 | `/livros` | **Livros**: estante 3D com os livros da minha estante. Arraste para girar e toque num livro para tirá-lo da prateleira e ver a capa e os detalhes |
 | `/contato` | **Contato**: uma conversa no estilo do Mensagens que abre o WhatsApp ou o e-mail com a mensagem pronta, e cartões de WhatsApp, e-mail e Instagram com botão de copiar |
 
-Projetos com página hoje: Burrow, Forja, Verdant, PixelForge, Ironclad, printa, Owlio, Aplicador de Vagas, Event Hub e mac. Os textos e as imagens vêm dos READMEs dos repositórios no [GitHub](https://github.com/berdfandrade).
+Projetos com página hoje: Unbox, Burrow, Forja, Verdant, PixelForge, Ironclad, printa, Owlio, Aplicador de Vagas, Event Hub e mac. Os textos e as imagens vêm dos READMEs dos repositórios no [GitHub](https://github.com/berdfandrade).
 
 Cada página também tem um endereço em inglês: `/en`, `/en/project/:slug`, `/en/about`, `/en/skill-tree`, `/en/books` e `/en/contact`.
 
