@@ -26,6 +26,39 @@ interface ProjectText {
 }
 
 const EN: Record<string, ProjectText> = {
+  unbox: {
+    meta: "App installer · Rust + egui", status: "Open source",
+    page: {
+      eyebrow: "Desktop · App installer · 2026",
+      lede: "Installing apps on Linux the Mac way: drop the AppImage, .deb or .tar.gz, drag the app into Applications and it shows up in the menu with its own icon.",
+      links: ["View on GitHub"],
+      facts: [["Role", "Design and development"], ["Language", "Rust"], ["Platform", "Linux · X11 and Wayland"], ["License", "MIT"]],
+      showcase: {
+        alt: "Unbox's dark window: the LibreSprite icon being dragged along an orange dashed arrow into the Applications folder, which lights up with an orange border; the footer shows AppImage 94 MB x86_64, Integrity checked and No sudo",
+        caption: "The macOS gesture: the app travels to the folder, and the folder lights up when it arrives.",
+      },
+      highlights: [
+        ["Three formats, one gesture", "AppImages go to ~/Applications already executable, tarballs are extracted with the right executable and icon, and .deb files go through apt via pkexec so dependencies resolve."],
+        ["Reads without running", "AppImages are opened as squashfs images: the launcher and icon come out of them without running anything before you decide to install."],
+        ["Install or update", "Before installing, Unbox looks for the same app among .desktop files, Debian packages and Flatpaks, and shows \"Updates 1.144.0 → 1.146.0\"."],
+        ["All or nothing", "A failure halfway, a cancel or an update over an older copy: either the install completes or everything goes back as it was. Leftovers from a crash are cleaned on the next start."],
+        ["Lives in the panel", "A tray icon and a single instance: opening an AppImage from the file manager brings the window up with that package."],
+        ["Configured in TOML", "A quiet settings page and an Alacritty-style unbox.toml with colors, fonts and the install folder, reloaded on save."],
+      ],
+      chapters: [
+        ["One menu, one VS Code", "The first real test was updating VS Code from a tarball. The package has no launcher, so Unbox created a \"Code stable\" next to the VS Code from the .deb. Now it recognizes the app by its executable and writes a user launcher with the system's desktop id (com.microsoft.VSCode.desktop), which takes precedence in the menu: still a single entry, now opening the new version."],
+        ["Orange with the icon inside", "The interface is hand-drawn with egui's painter, starting from macOS-style mockups. Rounded corners use the X11 Shape extension, because a transparent window bled through Cinnamon's compositor. Chips, separators and hover states are derived from the colors in unbox.toml.", ["Accent", "Background", "Title bar", "Text", "Success", "Folder"]],
+      ],
+      code: { title: "Where the squashfs begins", body: "// An AppImage is an ELF runtime with a squashfs glued to its end.\n// The end of the section table is the start of the image: nothing runs.\nlet end = shoff + entsize as u64 * num as u64;\nf.seek(SeekFrom::Start(end)).ok()?;\nf.read_exact(&mut magic).ok()?;\n(&magic == b\"hsqs\").then_some(end)" },
+      gallery: [
+        { caption: "Drop any package", alt: "Unbox's start screen: a dashed drop area with an orange cube, the title Drop a package here, .AppImage, .deb and .tar.gz chips and a Choose file button" },
+        { caption: "Updates are recognized", alt: "The drag screen with the Visual Studio Code icon and, under its name in orange, Updates 1.144.0 → 1.146.0" },
+        { caption: "Real progress", alt: "The install screen: the icon sinking into a folder, the title Moving LibreSprite to Applications, an orange progress bar and four steps with a check, a spinner and empty circles" },
+        { caption: "In the menu, ready to open", alt: "The final screen: the LibreSprite icon with a green badge, the title LibreSprite is in Applications, an option to move the AppImage to the Trash, and Show in folder and Open LibreSprite buttons" },
+        { caption: "Quiet settings + unbox.toml", alt: "The settings page: install folder with a Change button, orange switches for Trash, panel, session, animations and buttons on the right, and the unbox.toml path in the footer" },
+      ],
+    },
+  },
   burrow: {
     meta: "File manager · Rust + GTK4", status: "Open source",
     page: {

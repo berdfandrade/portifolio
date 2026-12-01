@@ -58,6 +58,46 @@ const IMG = `${import.meta.env.BASE_URL}assets/projects/`;
 
 export const PROJECTS: Project[] = [
   {
+    slug: "unbox", title: "Unbox", coverTitle: "Unbox", kind: "Desktop",
+    meta: "Instalador de apps · Rust + egui", stack: "Rust · egui · squashfs · D-Bus", status: "Código aberto",
+    bg: "#FF7A1A", fg: "#141416", accent: "#141416",
+    page: {
+      eyebrow: "Desktop · Instalador de apps · 2026",
+      lede: "Instalar app no Linux do jeito do Mac: solte o AppImage, o .deb ou o .tar.gz, arraste o app para Aplicativos e ele aparece no menu com o próprio ícone.",
+      links: [{ label: "Ver no GitHub", href: GH + "unbox" }],
+      facts: [["Papel", "Design e desenvolvimento"], ["Linguagem", "Rust"], ["Plataforma", "Linux · X11 e Wayland"], ["Licença", "MIT"]],
+      showcase: {
+        src: IMG + "unbox/drag.png",
+        alt: "Janela escura do Unbox: o ícone do LibreSprite sendo arrastado por uma seta tracejada laranja até a pasta Applications, que fica com borda laranja, e no rodapé os selos AppImage 94 MB x86_64, Integrity checked e No sudo",
+        caption: "O gesto do macOS: o app vai até a pasta e a pasta acende quando ele chega.",
+      },
+      highlights: [
+        ["Três formatos, um gesto", "AppImage vai para ~/Applications já executável, .tar.gz é extraído com o executável e o ícone certos, e .deb passa pelo apt via pkexec para resolver dependências."],
+        ["Lê sem executar", "O AppImage é aberto como imagem squashfs: o atalho e o ícone saem de dentro dele sem rodar nada antes de você decidir instalar."],
+        ["Instalação ou atualização", "Antes de instalar, o Unbox procura o mesmo app nos .desktop, nos pacotes Debian e no Flatpak e mostra \"Atualiza 1.144.0 → 1.146.0\"."],
+        ["Tudo ou nada", "Falha no meio, cancelamento ou atualização por cima: ou a instalação termina, ou tudo volta como estava. Sobras de um travamento são limpas na próxima vez."],
+        ["Pendurado no painel", "Ícone na bandeja e instância única: abrir um AppImage no gerenciador de arquivos traz a janela com o pacote."],
+        ["Configurável em TOML", "Uma página discreta de ajustes e um unbox.toml no estilo do Alacritty, com cores, fontes e pasta de instalação, recarregado ao salvar."],
+      ],
+      chapters: [
+        ["Um menu, um VS Code", "O primeiro teste de verdade foi atualizar o VS Code por um .tar.gz. O pacote não traz atalho, e o Unbox criou um \"Code stable\" ao lado do VS Code do .deb. Agora ele reconhece o app pelo executável e grava um atalho do usuário com o mesmo id do sistema (com.microsoft.VSCode.desktop), que tem prioridade no menu: continua uma entrada só, abrindo a versão nova."],
+        ["Laranja com o ícone dentro", "A interface é desenhada à mão com o pintor do egui, partindo de mockups no estilo do macOS. Os cantos arredondados usam a extensão Shape do X11, porque a janela transparente vazava no compositor do Cinnamon. Chips, separadores e estados de hover saem das cores do unbox.toml.", [["Destaque", "#FF7A1A"], ["Fundo", "#141416"], ["Barra de título", "#18181A"], ["Texto", "#EEEEEF"], ["Sucesso", "#4ADE80"], ["Pasta", "#4B4F5C"]]],
+      ],
+      code: {
+        title: "Onde começa o squashfs",
+        file: "src/package.rs",
+        body: "// O AppImage é um runtime ELF com um squashfs colado no fim.\n// O fim da tabela de seções é o começo da imagem: nada é executado.\nlet end = shoff + entsize as u64 * num as u64;\nf.seek(SeekFrom::Start(end)).ok()?;\nf.read_exact(&mut magic).ok()?;\n(&magic == b\"hsqs\").then_some(end)",
+      },
+      gallery: [
+        { src: IMG + "unbox/drop.png", alt: "Tela inicial do Unbox: área tracejada com um cubo laranja, o título Drop a package here, chips .AppImage, .deb e .tar.gz e o botão Choose file", caption: "Solte qualquer pacote" },
+        { src: IMG + "unbox/update.png", alt: "Tela de arrastar com o ícone do Visual Studio Code e, embaixo do nome, em laranja, Updates 1.144.0 → 1.146.0", caption: "Atualização reconhecida" },
+        { src: IMG + "unbox/installing.png", alt: "Tela de instalação: o ícone afundando numa pasta, o título Moving LibreSprite to Applications, barra de progresso laranja e quatro etapas com check, spinner e círculos", caption: "Progresso de verdade" },
+        { src: IMG + "unbox/done.png", alt: "Tela final: ícone do LibreSprite com selo verde, o título LibreSprite is in Applications, a opção de mover o AppImage para o Lixo e os botões Show in folder e Open LibreSprite", caption: "No menu, pronto para abrir" },
+        { src: IMG + "unbox/settings.png", alt: "Página de ajustes: pasta de instalação com botão Change, interruptores laranja para lixo, painel, sessão, animações e botões à direita, e no rodapé o caminho do unbox.toml", caption: "Ajustes discretos + unbox.toml" },
+      ],
+    },
+  },
+  {
     slug: "burrow", title: "Burrow", coverTitle: "Burrow", kind: "Desktop",
     meta: "Navegador de arquivos · Rust + GTK4", stack: "Rust · GTK4 · GIO · libadwaita", status: "Código aberto",
     bg: "#4F8FE6", fg: "#FFFFFF", accent: "#1D1F23",
