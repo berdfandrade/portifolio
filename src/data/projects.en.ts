@@ -30,7 +30,7 @@ const EN: Record<string, ProjectText> = {
     meta: "App installer · Rust + egui", status: "Open source",
     page: {
       eyebrow: "Desktop · App installer · 2026",
-      lede: "Installing apps on Linux the Mac way: drop the AppImage, .deb or .tar.gz, drag the app into Applications and it shows up in the menu with its own icon.",
+      lede: "Installing apps on Linux the Mac way: drop the AppImage, .deb or .tar.gz, drag the app into Applications and it shows up in the menu with its own icon. Uninstalling is one click.",
       links: ["View on GitHub"],
       facts: [["Role", "Design and development"], ["Language", "Rust"], ["Platform", "Linux · X11 and Wayland"], ["License", "MIT"]],
       showcase: {
@@ -42,7 +42,7 @@ const EN: Record<string, ProjectText> = {
         ["Reads without running", "AppImages are opened as squashfs images: the launcher and icon come out of them without running anything before you decide to install."],
         ["Install or update", "Before installing, Unbox looks for the same app among .desktop files, Debian packages and Flatpaks, and shows \"Updates 1.144.0 → 1.146.0\"."],
         ["All or nothing", "A failure halfway, a cancel or an update over an older copy: either the install completes or everything goes back as it was. Leftovers from a crash are cleaned on the next start."],
-        ["Lives in the panel", "A tray icon and a single instance: opening an AppImage from the file manager brings the window up with that package."],
+        ["Installs and uninstalls", "A list of everything Unbox installed: AppImages and tarballs go to the Trash, .deb packages leave through apt, and the system's menu entry comes back by itself. It lives in the panel and opens with the package on a double click."],
         ["Configured in TOML", "A quiet settings page and an Alacritty-style unbox.toml with colors, fonts and the install folder, reloaded on save."],
       ],
       chapters: [
@@ -55,6 +55,7 @@ const EN: Record<string, ProjectText> = {
         { caption: "Updates are recognized", alt: "The drag screen with the Visual Studio Code icon and, under its name in orange, Updates 1.144.0 → 1.146.0" },
         { caption: "Real progress", alt: "The install screen: the icon sinking into a folder, the title Moving LibreSprite to Applications, an orange progress bar and four steps with a check, a spinner and empty circles" },
         { caption: "In the menu, ready to open", alt: "The final screen: the LibreSprite icon with a green badge, the title LibreSprite is in Applications, an option to move the AppImage to the Trash, and Show in folder and Open LibreSprite buttons" },
+        { caption: "Installed apps, ready to remove", alt: "The Installed apps screen with LibreSprite (1.3, AppImage) and Visual Studio Code (1.146.0, tar.gz), each with an Uninstall button, and a footer note that AppImages and tarballs go to the Trash and .deb packages are removed with apt" },
         { caption: "Quiet settings + unbox.toml", alt: "The settings page: install folder with a Change button, orange switches for Trash, panel, session, animations and buttons on the right, and the unbox.toml path in the footer" },
       ],
     },

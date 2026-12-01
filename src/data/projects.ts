@@ -63,7 +63,7 @@ export const PROJECTS: Project[] = [
     bg: "#FF7A1A", fg: "#141416", accent: "#141416",
     page: {
       eyebrow: "Desktop · Instalador de apps · 2026",
-      lede: "Instalar app no Linux do jeito do Mac: solte o AppImage, o .deb ou o .tar.gz, arraste o app para Aplicativos e ele aparece no menu com o próprio ícone.",
+      lede: "Instalar app no Linux do jeito do Mac: solte o AppImage, o .deb ou o .tar.gz, arraste o app para Aplicativos e ele aparece no menu com o próprio ícone. Desinstalar é um clique.",
       links: [{ label: "Ver no GitHub", href: GH + "unbox" }],
       facts: [["Papel", "Design e desenvolvimento"], ["Linguagem", "Rust"], ["Plataforma", "Linux · X11 e Wayland"], ["Licença", "MIT"]],
       showcase: {
@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
         ["Lê sem executar", "O AppImage é aberto como imagem squashfs: o atalho e o ícone saem de dentro dele sem rodar nada antes de você decidir instalar."],
         ["Instalação ou atualização", "Antes de instalar, o Unbox procura o mesmo app nos .desktop, nos pacotes Debian e no Flatpak e mostra \"Atualiza 1.144.0 → 1.146.0\"."],
         ["Tudo ou nada", "Falha no meio, cancelamento ou atualização por cima: ou a instalação termina, ou tudo volta como estava. Sobras de um travamento são limpas na próxima vez."],
-        ["Pendurado no painel", "Ícone na bandeja e instância única: abrir um AppImage no gerenciador de arquivos traz a janela com o pacote."],
+        ["Instala e desinstala", "Uma lista com tudo que o Unbox instalou: AppImage e tar.gz vão para o Lixo, .deb sai pelo apt, e o atalho do sistema volta sozinho. Fica no painel e abre com o pacote no duplo clique."],
         ["Configurável em TOML", "Uma página discreta de ajustes e um unbox.toml no estilo do Alacritty, com cores, fontes e pasta de instalação, recarregado ao salvar."],
       ],
       chapters: [
@@ -93,6 +93,7 @@ export const PROJECTS: Project[] = [
         { src: IMG + "unbox/update.png", alt: "Tela de arrastar com o ícone do Visual Studio Code e, embaixo do nome, em laranja, Updates 1.144.0 → 1.146.0", caption: "Atualização reconhecida" },
         { src: IMG + "unbox/installing.png", alt: "Tela de instalação: o ícone afundando numa pasta, o título Moving LibreSprite to Applications, barra de progresso laranja e quatro etapas com check, spinner e círculos", caption: "Progresso de verdade" },
         { src: IMG + "unbox/done.png", alt: "Tela final: ícone do LibreSprite com selo verde, o título LibreSprite is in Applications, a opção de mover o AppImage para o Lixo e os botões Show in folder e Open LibreSprite", caption: "No menu, pronto para abrir" },
+        { src: IMG + "unbox/apps.png", alt: "Tela Installed apps com o LibreSprite (1.3, AppImage) e o Visual Studio Code (1.146.0, tar.gz), cada um com o botão Uninstall, e no rodapé a nota de que AppImages e tarballs vão para o Lixo e pacotes .deb saem com o apt", caption: "Apps instalados, prontos para remover" },
         { src: IMG + "unbox/settings.png", alt: "Página de ajustes: pasta de instalação com botão Change, interruptores laranja para lixo, painel, sessão, animações e botões à direita, e no rodapé o caminho do unbox.toml", caption: "Ajustes discretos + unbox.toml" },
       ],
     },
