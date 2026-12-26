@@ -1,8 +1,9 @@
 // Autoriza o site a ler as suas músicas mais ouvidas no Spotify (rode uma vez: npm run spotify:auth).
 // 1. Pede o Client ID e o Client Secret do app criado em developer.spotify.com.
 // 2. Abre o login do Spotify; depois de você autorizar, recebe o código em http://127.0.0.1:8888/callback.
-// 3. Troca o código por um refresh token e grava as três chaves nas variáveis do Railway.
-// As chaves só passam por este terminal e pelo Railway: nada é salvo em arquivo.
+// 3. Troca o código por um refresh token e grava as três chaves nas variáveis de produção da Vercel
+//    (rode antes `npx vercel link` nesta pasta, logado na sua conta).
+// As chaves só passam por este terminal e pela Vercel: nada é salvo em arquivo.
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline/promises';
@@ -51,24 +52,24 @@ if (!res.ok) {
 }
 const { refresh_token: refreshToken } = await res.json();
 
-/** Grava uma variável no Railway lendo o valor da entrada padrão, para ele não aparecer na lista de processos. */
-function setVariable(key, value, deploy) {
+/** Grava uma variável de produção na Vercel lendo o valor da entrada padrão, para ele não aparecer na lista de processos. */
+function setVariable(key, value) {
   return new Promise((resolve, reject) => {
-    const args = ['variable', 'set', key, '--stdin', ...(deploy ? [] : ['--skip-deploys'])];
-    const child = spawn('railway', args, { stdio: ['pipe', 'ignore', 'inherit'] });
+    const args = ['--yes', 'vercel', 'env', 'add', key, 'production', '--force'];
+    const child = spawn('npx', args, { stdio: ['pipe', 'ignore', 'inherit'] });
     child.on('error', reject);
-    child.on('close', (status) => (status === 0 ? resolve() : reject(new Error(`railway saiu com ${status}`))));
+    child.on('close', (status) => (status === 0 ? resolve() : reject(new Error(`vercel saiu com ${status}`))));
     child.stdin.end(value);
   });
 }
 
 try {
-  await setVariable('SPOTIFY_CLIENT_ID', clientId, false);
-  await setVariable('SPOTIFY_CLIENT_SECRET', clientSecret, false);
-  await setVariable('SPOTIFY_REFRESH_TOKEN', refreshToken, true);
-  console.log('\nTudo certo: as chaves estão no Railway e o site está sendo publicado de novo.');
+  await setVariable('SPOTIFY_CLIENT_ID', clientId);
+  await setVariable('SPOTIFY_CLIENT_SECRET', clientSecret);
+  await setVariable('SPOTIFY_REFRESH_TOKEN', refreshToken);
+  console.log('\nTudo certo: as chaves estão na Vercel. Elas valem a partir do próximo deploy (um push na main ou `npx vercel --prod`).');
 } catch (err) {
-  console.error('\nNão consegui gravar no Railway (' + err.message + '). Defina estas variáveis no painel do serviço:');
+  console.error('\nNão consegui gravar na Vercel (' + err.message + '). Defina estas variáveis em Settings → Environment Variables do projeto:');
   console.error('  SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET e SPOTIFY_REFRESH_TOKEN = ' + refreshToken);
   process.exit(1);
 }

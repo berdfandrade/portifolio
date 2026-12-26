@@ -45,8 +45,8 @@ The site opens at `http://localhost:5173`.
 | `npm run build` | Type-checks and builds the final site into `dist/` |
 | `npm run preview` | Serves `dist/` locally to check the build |
 | `npm run typecheck` | Type-checks only |
-| `npm start` | Runs `server.js`: serves `dist/` and the `/api/top-tracks` route (Spotify) |
-| `npm run spotify:auth` | One-time Spotify authorization; saves the keys to Railway |
+| `npm start` | Runs the local `server.js`: serves `dist/` and the `/api/top-tracks` (Spotify) and `/api/letterboxd` routes |
+| `npm run spotify:auth` | One-time Spotify authorization; saves the keys to Vercel |
 
 ## Structure
 
@@ -120,16 +120,16 @@ The theme starts by following the system (light or dark). Once a visitor clicks 
 
 ## Deploying
 
-The site runs on [Railway](https://railway.com) at https://bernardo.up.railway.app. Every push to `main` triggers a new deploy: Railway runs `npm run build` and then `npm start`.
+The site runs on [Vercel](https://vercel.com). Every push to `main` triggers a new deploy: Vercel runs `npm run build`, serves `dist/` as static files and turns `api/top-tracks.js` and `api/letterboxd.js` into functions (see `vercel.json`). The Spotify keys (`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`) live in the Vercel project's environment variables. `npm start` runs `server.js`, a local server that behaves like production.
 
-[`server.js`](server.js) is a small Node server with no dependencies. It serves `dist/`, returns `index.html` for React routes (such as `/projeto/owlio`) and answers `/api/top-tracks` with my most played Spotify tracks from the last 4 weeks, cached for an hour.
+[`server.js`](server.js) is a small local Node server with no dependencies that behaves like production: it serves `dist/`, returns `index.html` for React routes (such as `/projeto/owlio`) and answers `/api/top-tracks` (my most played Spotify tracks from the last 4 weeks) and `/api/letterboxd`. The data logic lives in [`lib/feeds.js`](lib/feeds.js), shared with the Vercel functions in [`api/`](api).
 
 ### Spotify
 
-The "On repeat" card on the About page needs three Railway variables: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` and `SPOTIFY_REFRESH_TOKEN`. Without them the card simply doesn't show.
+The "On repeat" card on the About page needs three Vercel environment variables: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` and `SPOTIFY_REFRESH_TOKEN`. Without them the card simply doesn't show.
 
 1. Create an app at [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard) with the Web API and the Redirect URI `http://127.0.0.1:8888/callback`.
-2. Run `npm run spotify:auth` with the Railway CLI logged in, paste the Client ID and Client Secret, and authorize in the browser. The script saves the three variables to Railway and redeploys.
+2. Run `npx vercel link` once in this folder, logged in to your Vercel account. Then run `npm run spotify:auth`, paste the Client ID and Client Secret, and authorize in the browser. The script saves the three variables to Vercel; they apply from the next deploy.
 
 To try it locally, run `npm start` with those variables set and `npm run dev` in another terminal; Vite forwards `/api` to port 3000.
 
